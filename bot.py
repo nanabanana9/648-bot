@@ -244,6 +244,7 @@ async def send_stronghold_reminder(channel, ping_everyone: bool = True, test: bo
 STRONGHOLD_REMINDER_START_DATE = datetime(2026, 8, 6).date()
 STRONGHOLD_REMINDER_INTERVAL_DAYS = 7
 
+# Runs at 18:00 UTC on purpose — the game runs on UTC.
 @tasks.loop(time=dt_time(hour=18, minute=0))
 async def check_stronghold_reminder():
     try:
@@ -358,13 +359,12 @@ async def setstrongholdreward(ctx, sh_number: int, week: int, *, reward: str):
     else:
         await ctx.send("⚠️ Updated in memory, but saving to storage failed — check Render's logs.")
 
-# ---------- Globe Translator ----------
-# React with 🌐 under any message (including the bot's own embeds) to get a
-# private DM dropdown to pick a language. Fully working version — same fixes
-# as the FUX bot: raw reaction events (works regardless of message cache or
-# repeat taps), embed-text extraction, and a MyMemory fallback (with a fixed
-# English source, since MyMemory doesn't support 'auto') for when Google's
-# scraper-based translator gets blocked by a cloud IP.
+# ---------- Translator ----------
+# Right-click any message -> Apps -> Translate. The language picker and the
+# result are ephemeral (only visible to whoever used it). No 🌐 reactions on
+# this bot — the state server asked for right-click only (2026-08-26).
+# Google first, MyMemory fallback (chunked, fixed English source) if Google
+# gets blocked from Render's IP.
 
 TRANSLATE_FLAGS = {
     "🇺🇸": "en",
@@ -566,7 +566,7 @@ async def help_command(ctx):
     )
     embed.add_field(
         name="🌐 Translator",
-        value="React with 🌐 on any message to get a private language-picker DM.",
+        value="Right-click any message → **Apps** → **Translate** to pick a language. Only you will see the translation.",
         inline=False,
     )
     embed.set_footer(text="🔒 = admin only")
