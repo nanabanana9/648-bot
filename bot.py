@@ -239,9 +239,12 @@ async def send_stronghold_reminder(channel, ping_everyone: bool = True, test: bo
     content = "@everyone" if ping_everyone else None
     await channel.send(content=content, embed=build_stronghold_embed(season_number, week_index, test=test))
 
-# Anchored to a Thursday (multiple of 7 days from the season start) so every
-# future reminder lands on a Thursday automatically.
-STRONGHOLD_REMINDER_START_DATE = datetime(2026, 8, 6).date()
+# Anchored to a Tuesday (multiple of 7 days from this date) so every future
+# reminder lands on a Tuesday automatically. Moved from Thursday to Tuesday
+# (2026-11-27) on request — Thursday 18:00 UTC only left ~4 hours to register.
+# Tuesday is still inside the same Monday-started week, so the week number
+# shown stays correct.
+STRONGHOLD_REMINDER_START_DATE = datetime(2026, 8, 4).date()
 STRONGHOLD_REMINDER_INTERVAL_DAYS = 7
 
 # Runs at 18:00 UTC on purpose — the game runs on UTC.
